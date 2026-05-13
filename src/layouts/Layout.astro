@@ -1,0 +1,88 @@
+---
+import Header from "../components/Header.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Full-Stack Developer specializing in JavaScript, TypeScript, React, Node.js, and Java",
+} = Astro.props;
+
+const currentYear = new Date().getFullYear();
+const developerName = "Diego Araya";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script is:inline>
+      (function () {
+        const theme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <script is:inline>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.location.hash) {
+          setTimeout(function () {
+            var target = document.querySelector(window.location.hash);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }, 300);
+        }
+      });
+
+      window.addEventListener("hashchange", function () {
+        setTimeout(function () {
+          var target = document.querySelector(window.location.hash);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 100);
+      });
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded-br-lg">Skip to content</a>
+    <div class="bg-shapes" aria-hidden="true">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+    <Header />
+    <main id="main-content" class="pt-16">
+      <slot />
+    </main>
+    <footer class="footer py-8 text-center text-text-secondary border-t border-border mt-16">
+      <div class="container">
+        <p>
+          &copy; {currentYear} {developerName}. Built with Astro.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .bg-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+  }
+</style>

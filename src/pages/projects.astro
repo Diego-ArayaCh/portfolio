@@ -1,0 +1,44 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { getAllProjects } from "../utils/projects";
+
+const allProjects = await getAllProjects();
+---
+
+<Layout title="Projects | Developer Portfolio">
+  <div class="opacity-0 animate-fade-in">
+    <section class="py-16 min-h-screen">
+      <div class="container">
+        <h1 class="text-5xl font-extrabold mb-2 text-text-primary">All Projects</h1>
+        <p class="text-lg text-text-secondary mb-12">
+          A collection of my work in full-stack development
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list" aria-label="Projects list">
+          {
+            allProjects.length > 0 ? (
+              allProjects.map((project) => (
+                <ProjectCard project={project} showAllTech={true} />
+              ))
+            ) : (
+              <p class="text-text-secondary col-span-full text-center py-12">No projects found.</p>
+            )
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  @keyframes pageFadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: pageFadeIn 0.5s ease forwards;
+  }
+</style>

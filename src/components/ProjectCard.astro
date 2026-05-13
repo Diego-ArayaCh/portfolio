@@ -1,0 +1,107 @@
+---
+/**
+ * Reusable project card component.
+ * Displays a single project with its title, description, technologies, and links.
+ */
+
+// Import icon components for the card
+import FolderIcon from "./icons/FolderIcon.astro";
+import ExternalLinkIcon from "./icons/ExternalLinkIcon.astro";
+import GitHubIcon from "./icons/GitHubIcon.astro";
+
+/**
+ * Props for the ProjectCard component.
+ * @param project - The project entry from the content collection
+ * @param showAllTech - If true, show all technologies; if false, show only first 3
+ */
+interface Props {
+  project: {
+    data: {
+      title: string;
+      description: string;
+      tech: string[];
+      link?: string;
+      github?: string;
+    };
+  };
+  showAllTech?: boolean;
+}
+
+// Extract props with default value for showAllTech
+const { project, showAllTech = false } = Astro.props;
+
+// Determine which technologies to display
+// If showAllTech is true, show all; otherwise show first 3 only
+const displayedTechs = showAllTech
+  ? project.data.tech
+  : project.data.tech.slice(0, 3);
+
+// Calculate how many technologies are hidden (for the "+N" indicator)
+const remainingTechCount = project.data.tech.length - 3;
+---
+
+<article
+  class="bg-card-bg border border-border rounded-2xl p-6 transition-all duration-300 flex flex-col gap-4 hover:-translate-y-2 hover:shadow-xl hover:border-accent"
+>
+  <div
+    class="w-12 h-12 bg-linear-to-br from-accent to-accent-hover rounded-xl flex items-center justify-center text-white"
+  >
+    <FolderIcon />
+  </div>
+
+  <div class="flex flex-col gap-3 flex-1">
+    <h3 class="text-xl font-bold text-text-primary">{project.data.title}</h3>
+
+    <p class="text-text-secondary leading-relaxed text-sm">
+      {project.data.description}
+    </p>
+
+    <div class="flex flex-wrap gap-2 mt-auto">
+      {
+        displayedTechs.map((tech) => (
+          <span class="px-3 py-1 bg-tag-bg text-tag-font rounded-full text-sm font-medium">
+            {tech}
+          </span>
+        ))
+      }
+
+      {
+        !showAllTech && remainingTechCount > 0 && (
+          <span class="px-3 py-1 bg-tag-bg text-tag-font rounded-full text-sm font-medium">
+            +{remainingTechCount}
+          </span>
+        )
+      }
+    </div>
+
+    <div class="flex gap-4 mt-2">
+      {
+        project.data.link && (
+          <a
+            href={project.data.link}
+            target="_blank"
+            rel="noopener"
+            class="text-accent no-underline font-semibold text-sm inline-flex items-center gap-1 hover:text-accent-hover transition-colors"
+          >
+            <ExternalLinkIcon />
+            Live Demo
+          </a>
+        )
+      }
+
+      {
+        project.data.github && (
+          <a
+            href={project.data.github}
+            target="_blank"
+            rel="noopener"
+            class="text-text-secondary no-underline font-semibold text-sm inline-flex items-center gap-1 hover:text-accent transition-colors"
+          >
+            <GitHubIcon />
+            Code
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

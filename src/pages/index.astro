@@ -1,0 +1,147 @@
+---
+/**
+ * Homepage / Landing page of the portfolio.
+ * Displays the hero section, featured projects, skills, and contact form.
+ */
+
+// Import the main layout wrapper
+import Layout from "../layouts/Layout.astro";
+
+// Import reusable components
+import ProjectCard from "../components/ProjectCard.astro";
+
+// Import data fetching functions
+import { getFeaturedProjects } from "../utils/projects";
+
+// Import static data
+import { skills } from "../constants/skills";
+
+
+// Developer personal information
+const developerName = "Diego Araya";
+const developerTitle = "Full-Stack Developer";
+const developerEmail = "arayachavesdiego@gmail.com";
+
+
+// Fetch 3 most recent projects for the featured section
+const featuredProjects = await getFeaturedProjects(3);
+---
+
+<!-- Main layout wrapper with fade-in animation -->
+<Layout title="Developer Portfolio | Full-Stack Developer">
+  <div class="opacity-0 animate-fade-in">
+    <section class="hero min-h-[calc(100vh-4rem)] flex items-center py-16">
+      <div class="container">
+        <div class="max-w-175">
+          <p class="text-accent text-lg font-medium mb-2">Hello, I'm</p>
+          <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+            <span class="gradient-text">{developerName}</span>
+          </h1>
+          <p class="text-text-secondary text-xl leading-relaxed mb-8">
+            {developerTitle} building modern web applications with JavaScript, 
+            TypeScript, and Java. Passionate about clean code and user experience.
+          </p>
+          <div class="flex gap-4">
+            <a href="/projects" class="btn-primary px-6 py-3 rounded-lg font-medium inline-flex items-center gap-2 no-underline">View Projects</a>
+            <a href="#contact" class="btn-outline px-6 py-3 rounded-lg font-medium border-2 border-accent text-accent inline-flex items-center gap-2 no-underline">Contact Me</a>
+          </div>
+        </div>
+
+        <!-- Quick Stats / Achievements -->
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="stat-card p-4 rounded-xl bg-card-bg border border-border text-center">
+            <div class="text-3xl font-bold gradient-text mb-1">2+</div>
+            <div class="text-text-secondary text-sm">Years Experience</div>
+          </div>
+          <div class="stat-card p-4 rounded-xl bg-card-bg border border-border text-center">
+            <div class="text-3xl font-bold gradient-text mb-1">80%</div>
+            <div class="text-text-secondary text-sm">Bug Fix Rate</div>
+          </div>
+          <div class="stat-card p-4 rounded-xl bg-card-bg border border-border text-center">
+            <div class="text-3xl font-bold gradient-text mb-1">4</div>
+            <div class="text-text-secondary text-sm">Team Members Trained</div>
+          </div>
+          <div class="stat-card p-4 rounded-xl bg-card-bg border border-border text-center">
+            <div class="text-3xl font-bold gradient-text mb-1">40+</div>
+            <div class="text-text-secondary text-sm">Alerts Daily</div>
+          </div>
+        </div>
+
+        <!-- Tech Stack Pills -->
+        <div class="mt-8 flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-tag-bg  text-tag-font rounded-full text-sm font-medium">.NET</span>
+          <span class="px-3 py-1 bg-tag-bg  text-tag-font rounded-full text-sm font-medium">C#</span>
+          <span class="px-3 py-1 bg-tag-bg  text-tag-font rounded-full text-sm font-medium">ASP.NET</span>
+          <span class="px-3 py-1 bg-tag-bg  text-tag-font rounded-full text-sm font-medium">.NET MAUI</span>
+          <span class="px-3 py-1 bg-tag-bg  text-tag-font rounded-full text-sm font-medium">Xamarin</span>
+          <span class="px-3 py-1 bg-tag-bg  text-tag-font rounded-full text-sm font-medium">React</span>
+          <span class="px-3 py-1 bg-tag-bg  text-tag-font rounded-full text-sm font-medium">Node.js</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-20">
+      <div class="container">
+        <h2 class="text-3xl font-bold mb-10 text-text-primary">Featured Projects</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list" aria-label="Featured projects">
+          {featuredProjects.length > 0 ? (
+            featuredProjects.map((project) => (
+              <ProjectCard project={project} />
+            ))
+          ) : (
+            <p class="text-text-secondary col-span-full text-center py-12">
+              No projects yet. Add markdown files in src/content/projects/
+            </p>
+          )}
+        </div>
+        <div class="mt-10 text-center">
+          <a href="/projects" class="btn-outline px-6 py-3 rounded-lg font-medium border-2 border-accent text-accent inline-block no-underline">View All Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="py-20">
+      <div class="container">
+        <h2 class="text-3xl font-bold mb-10 text-text-primary">Skills & Technologies</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" role="list">
+          {skills.map((skill) => (
+            <div class="flex items-center gap-3 p-4 bg-card-bg border border-border rounded-xl transition-all duration-200 hover:border-accent hover:-translate-y-1">
+              <span class="text-xl" style="color: var(--accent)">{skill.icon}</span>
+              <span class="font-medium text-text-primary">{skill.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 text-center">
+      <div class="container">
+        <h2 class="text-3xl font-bold mb-8 text-text-primary">Get In Touch</h2>
+        <p class="text-text-secondary text-xl mb-8">
+          I'm always open to discussing new projects or opportunities.
+        </p>
+        <a href={`mailto:${developerEmail}`} class="btn-primary px-6 py-3 rounded-lg font-medium inline-flex items-center gap-2 no-underline">
+          Say Hello
+        </a>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  @keyframes pageFadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: pageFadeIn 0.5s ease forwards;
+  }
+
+  @media (max-width: 768px) {
+    .hero-buttons {
+      flex-direction: column;
+    }
+  }
+</style>
